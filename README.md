@@ -13,3 +13,17 @@ tables; vowel-initial long vowels other than aa, loan-letter values, and obsolet
 ```
 python3 -I test_wolofal.py
 ```
+
+## Converting a whole text
+
+```
+python3 -I convert_document.py INPUT.txt OUTPUT_PREFIX
+```
+Writes `OUTPUT_PREFIX.wolofal.txt`, `.csv` (page, hemistich, latin, wolofal), `.html` (side by side, RTL) and
+`.review.txt` (tokens routed through the Arabic path + unhandled characters).
+
+- `convert_document.py` – reads a Latin Wolof text, drops citation/page-number lines, keeps `[Page n]` markers.
+- `arabic_translit.py` – words with ā ī ū ḥ ṣ ḍ ṭ ẓ ʿ ʾ, kh sh dh th gh or z are Arabic loans and go through
+  this path (tanwin is written as vowel + nūn; no sun-letter assimilation). Check them in `.review.txt`.
+
+The Wolofal marks U+08F4–08FA need a font that supports Arabic Extended-B (e.g. Scheherazade New, Noto Naskh Arabic).
