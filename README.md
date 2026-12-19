@@ -14,6 +14,10 @@ tables; vowel-initial long vowels other than aa, loan-letter values, and obsolet
 python3 -I test_wolofal.py
 ```
 
+## Data
+
+`data/` holds the BU NEH Ajami Wolof manuscripts (ground-truth PDFs, transcriptions, generated Wolofal); see `data/README.md`. Rebuild with `python3 -I build_data.py`.
+
 ## Converting a whole text
 
 ```

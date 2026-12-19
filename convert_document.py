@@ -10,8 +10,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wolofal import latin_word_to_wolofal
 from arabic_translit import arabic_word, is_arabic_token, MARKERS
 
-SKIP = re.compile(r"^(Citation:|2022\. “Poem|http|\d+$)")
-PAGE = re.compile(r"^\[Page (\d+)\]$")
+SKIP = re.compile(r"^(Citation\s*:|http|\d+$)")
+PAGE = re.compile(r"^\[(?:Page|Letter)\s*(\d+)[^\]]*\]$")   # [Page 3], [Page 2, Column 1], [Letter 4]
+MARK = re.compile(r"^\[[^\]]{1,40}\]$")                         # any other short bracketed editorial marker
+
+def strip_headers(text):
+    """pdftotext output -> lines, with the per-page 'Citation: ... sites.bu.edu/...' header block removed."""
+    out = []
+    for page in text.split("\f"):
+        lines = page.splitlines(); i = 0
+        while i < len(lines):
+            if re.match(r"\s*Citation\s*:", lines[i]):
+                j = i
+                while j < len(lines) and j < i + 6 and "sites.bu.edu" not in lines[j]: j += 1
+                i = j + 1; continue
+            out.append(lines[i]); i += 1
+    return out
 TOK = re.compile(r"([^\W\d_]+|[^\W_]*[\u02BE\u02BF][^\W_]*)", re.U)
 PUNCT = {",": "،", ";": "؛", "?": "؟"}
 ARTICLES = {"al", "l"}
@@ -59,11 +73,12 @@ def font_css():
 def main(src, prefix):
     rows, page = [], 1
     stats = collections.Counter(); ar_all = collections.Counter(); unk_all = collections.Counter()
-    for raw in open(src, encoding="utf-8").read().replace("\f", "\n").splitlines():
+    for raw in strip_headers(open(src, encoding="utf-8").read()):
         s = raw.strip()
         if not s or SKIP.match(s): continue
         m = PAGE.match(s)
         if m: page = int(m.group(1)); rows.append((page, "page", s, s)); continue
+        if MARK.match(s): rows.append((page, "page", s, s)); continue
         wol, ar, unk = convert_line(s)
         indent = len(raw) - len(raw.lstrip()) >= 8
         rows.append((page, "b" if indent else "a", s, wol))
