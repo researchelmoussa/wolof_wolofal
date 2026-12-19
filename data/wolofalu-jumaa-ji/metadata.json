@@ -1,0 +1,20 @@
+{
+ "slug": "wolofalu-jumaa-ji",
+ "title": "Poem of the Mosque of Touba (Wolofalu Jumaa ji)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/wolofalu-jumaa-ji/",
+ "ground_truth": "/nehajami/files/2022/07/Wolofalu-Jumaa-ji_150ppi.pdf",
+ "transcription": "/nehajami/files/2021/08/Wolofalu-Jumaa-ji_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2021/08/Wolofalu-Jumaa-ji_English-translation.pdf",
+  "French": "/nehajami/files/2021/08/Wolofalu-Jumaa-ji_French-translation.pdf"
+ },
+ "other_images": [
+  "/nehajami/files/2020/12/Wolofalu-Jumaa-ji_250ppi.pdf"
+ ],
+ "files": {
+  "ground_truth": "ground_truth_150ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}
