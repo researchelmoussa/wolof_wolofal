@@ -1,0 +1,20 @@
+{
+ "slug": "marsiya-serin-masamba-mbakke",
+ "title": "Elegy for Sëriñ Masamba Mbakke (Marsiya Sëriñ Masamba Mbakke)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/marsiya-serin-masamba-mbakke/",
+ "ground_truth": "/nehajami/files/2022/07/Marsiya-Serigne-Masamba-Mbakke_150ppi.pdf",
+ "transcription": "/nehajami/files/2022/07/Marsiya-Serin-Masamba-Mbakke_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2022/07/Marsiya-Serin-Masamba-Mbakke_English-translation.pdf",
+  "French": "/nehajami/files/2022/07/Marsiya-Serin-Masamba-Mbakke_French-translation.pdf"
+ },
+ "other_images": [
+  "/nehajami/files/2020/12/Marsiya-Serigne-Masamba-Mbakke_300ppi.pdf"
+ ],
+ "files": {
+  "ground_truth": "ground_truth_150ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}
