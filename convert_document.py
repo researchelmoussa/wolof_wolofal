@@ -45,6 +45,17 @@ def convert_line(line):
             unk.append(c)
     return wol, ar_tok, unk
 
+def font_css():
+    """Embed the bundled Harmattan font (fonts/*.woff, OFL) so the page works offline; fall back to Google Fonts."""
+    import base64
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"); css = ""
+    for fn, wt in (("Harmattan-Regular.woff", 400), ("Harmattan-Bold.woff", 700)):
+        p = os.path.join(d, fn)
+        if os.path.exists(p):
+            b = base64.b64encode(open(p, "rb").read()).decode()
+            css += f"@font-face{{font-family:'Harmattan';font-weight:{wt};src:url(data:font/woff;base64,{b}) format('woff')}}"
+    return css or "@import url('https://fonts.googleapis.com/css2?family=Harmattan:wght@400;700&display=swap');"
+
 def main(src, prefix):
     rows, page = [], 1
     stats = collections.Counter(); ar_all = collections.Counter(); unk_all = collections.Counter()
@@ -65,12 +76,14 @@ def main(src, prefix):
     with open(base + ".csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f); w.writerow(["page", "hemistich", "latin", "wolofal"]); w.writerows(rows)
     with open(base + ".html", "w", encoding="utf-8") as f:
-        f.write('<!doctype html><meta charset="utf-8"><title>Wolofal</title><style>body{max-width:60em;margin:2em auto;font-family:"Scheherazade New","Noto Naskh Arabic","Amiri",serif}'
+        f.write('<!doctype html><meta charset="utf-8"><title>Wolofal</title><style>' + font_css() +
+                'body{max-width:60em;margin:2em auto;font-family:sans-serif}'
                 '.p{color:#888;text-align:center;margin:1.5em 0}.r{display:flex;justify-content:space-between;gap:2em;border-bottom:1px solid #eee;padding:.3em 0}'
-                '.l{direction:ltr;font:14px/1.5 sans-serif;color:#555;flex:1}.w{direction:rtl;font-size:26px;line-height:2;flex:1;text-align:right}</style>\n')
+                '.l{direction:ltr;font:14px/1.5 sans-serif;color:#555;flex:1}'
+                '.w{direction:rtl;font-family:"Harmattan","Scheherazade New","Noto Naskh Arabic",serif;font-size:30px;line-height:1.9;flex:1;text-align:right}</style>\n')
         for pg, k, lat, wol in rows:
             f.write(f'<div class="p">{html.escape(lat)}</div>\n' if k == "page" else
-                    f'<div class="r"><div class="l">{html.escape(lat)}</div><div class="w">{html.escape(wol)}</div></div>\n')
+                    f'<div class="r"><div class="l">{html.escape(lat)}</div><div class="w" lang="wo-Arab">{html.escape(wol)}</div></div>\n')
     with open(base + ".review.txt", "w", encoding="utf-8") as f:
         f.write(f"lines converted: {stats['lines']}\ntokens routed through the Arabic-transliteration path: {stats['arabic_tokens']}\n")
         f.write("unhandled characters: " + (", ".join(f"{c}×{n}" for c, n in unk_all.items()) or "none") + "\n\nArabic-path tokens (check these):\n")

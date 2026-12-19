@@ -26,4 +26,4 @@ Writes `OUTPUT_PREFIX.wolofal.txt`, `.csv` (page, hemistich, latin, wolofal), `.
 - `arabic_translit.py` – words with ā ī ū ḥ ṣ ḍ ṭ ẓ ʿ ʾ, kh sh dh th gh or z are Arabic loans and go through
   this path (tanwin is written as vowel + nūn; no sun-letter assimilation). Check them in `.review.txt`.
 
-The Wolofal marks U+08F4–08FA need a font that supports Arabic Extended-B (e.g. Scheherazade New, Noto Naskh Arabic).
+The HTML embeds the bundled Harmattan font (`fonts/`, SIL OFL) so the Wolofal letters and vowel marks (U+08F4–08FA) display offline.
