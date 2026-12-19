@@ -1,0 +1,20 @@
+{
+ "slug": "bakk-wi",
+ "title": "Song of the Champion, Sëriñ Fallu (Bàkk wi)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/bakk-wi/",
+ "ground_truth": "/nehajami/files/2022/07/Bàkk-wi_150ppi.pdf",
+ "transcription": "/nehajami/files/2021/07/Bàkk-wi_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2021/07/Bàkk-wi_English-translation.pdf",
+  "French": "/nehajami/files/2021/07/Bàkk-wi_French-translation.pdf"
+ },
+ "other_images": [
+  "/nehajami/files/2020/12/Bàkk-wi_300ppi.pdf"
+ ],
+ "files": {
+  "ground_truth": "ground_truth_150ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}
