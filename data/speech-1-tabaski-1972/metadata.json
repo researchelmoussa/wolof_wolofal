@@ -1,0 +1,20 @@
+{
+ "slug": "speech-1-tabaski-1972",
+ "title": "Speech by Shaykh Abdul Ahad Mbakke 1: Tabaski 1972 (Diskuuru Sëriñ Abdul Ahad Mbàkke 1: Tabaski 1972)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/speech-1-tabaski-1972/",
+ "ground_truth": "/nehajami/files/2022/07/Speech-1-Tabaski-1972_150ppi.pdf",
+ "transcription": "/nehajami/files/2021/12/Speech-1-Tabaski-1972_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2021/09/Speech-1-Tabaski-1972_English-translation.pdf",
+  "French": "/nehajami/files/2022/07/Speech-1-Tabaski-1972_French-translation.pdf"
+ },
+ "other_images": [
+  "/nehajami/files/2020/12/Speech-1-Tabaski-1972_300ppi.pdf"
+ ],
+ "files": {
+  "ground_truth": "ground_truth_150ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}
