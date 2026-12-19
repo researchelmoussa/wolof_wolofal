@@ -1,0 +1,18 @@
+{
+ "slug": "ubbiteg-fooraas-bi",
+ "title": "Water Tower Inaugural Speech (Ubbiteg Fooraas bi)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/ubbiteg-fooraas-bi/",
+ "ground_truth": "/nehajami/files/2020/12/Ubbiteg-Fooraas-bi_300ppi.pdf",
+ "transcription": "/nehajami/files/2021/12/Ubbiteg-Fooraas-bi_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2021/09/Ubbiteg-Fooraas-bi_English-translation.pdf",
+  "French": "/nehajami/files/2022/07/Ubbiteg-Fooraas-bi_French-translation.pdf"
+ },
+ "other_images": [],
+ "files": {
+  "ground_truth": "ground_truth_300ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}

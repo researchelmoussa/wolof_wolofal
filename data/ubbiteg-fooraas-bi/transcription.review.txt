@@ -1,0 +1,13 @@
+lines converted: 59
+tokens routed through the Arabic-transliteration path: 8
+unhandled characters: none
+
+Arabic-path tokens (check these):
+baḍsashin	1
+lāhi	1
+rasūlu	1
+shaytaane	1
+āhu	1
+ʿalayhi	1
+ʿāma	1
+ṣalla	1
