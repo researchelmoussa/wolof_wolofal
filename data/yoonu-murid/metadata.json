@@ -1,0 +1,18 @@
+{
+ "slug": "yoonu-murid",
+ "title": "The Murid Way (Yoonu Murid)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/yoonu-murid/",
+ "ground_truth": "/nehajami/files/2022/07/Yoonu-Murid_150ppi.pdf",
+ "transcription": "/nehajami/files/2022/02/Yoonu-Murid_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2022/02/Yoonu-Murid_English-translation.pdf",
+  "French": "/nehajami/files/2022/07/Yoonu-Murid_French-translation.pdf"
+ },
+ "other_images": [],
+ "files": {
+  "ground_truth": "ground_truth_150ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}
