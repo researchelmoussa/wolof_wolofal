@@ -1,0 +1,20 @@
+{
+ "slug": "manaafiul-muslim",
+ "title": "A Healing Manual for Muslims (Manāfiʿu l-Muslim)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/manaafiul-muslim/",
+ "ground_truth": "/nehajami/files/2022/07/Manaafiul-Muslim_150ppi.pdf",
+ "transcription": "/nehajami/files/2022/07/Manaafiul-Muslim_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2022/07/Manaafiul-Muslim_English-translation.pdf",
+  "French": "/nehajami/files/2022/07/Manaafiul-Muslim_French-translation.pdf"
+ },
+ "other_images": [
+  "/nehajami/files/2022/07/Manaafiul-Muslim_250ppi.pdf"
+ ],
+ "files": {
+  "ground_truth": "ground_truth_150ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}
