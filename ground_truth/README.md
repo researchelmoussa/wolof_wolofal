@@ -46,6 +46,18 @@ references c is written چ (418×) and p پ (214×) where the mapping writes ݖ 
 the diacritics lifts word BLEU a lot, so most of the gap is spelling convention, not wrong sounds. BLEU is precision-based
 and gives no credit for a different but valid spelling.
 
+## Data-quality warnings
+- **80 of the 267 corrections are in Latin script, not Wolofal** (ANN_07_BIS 49, ANN_02_BIS 30, ANN_01 1): the annotator
+  typed Wolof (Latin) in the correction field. Their BLEU is near 0 by construction; exclude or re-annotate them before
+  drawing conclusions about the `corrected_by_annotator` subset.
+- Reference spelling is not uniform (see above), and units shared by several annotators have several references.
+
+## Viewer
+`ground_truth_viewer.html` is a self-contained page (data and the Harmattan font embedded; works offline) to compare
+Wolof, reference, generated text and draft side by side, with word-level differences highlighted, filters (status,
+annotator, shared units), search, sort by BLEU, and an option to match words ignoring diacritics.
+Rebuild with `python3 build_viewer.py` (uses `viewer_template.html`).
+
 ## Source
 Supabase project `eknkdmesinkldvixqocz`, tables `abjad_t2_units` and `abjad_t2_answers`:
 ```sql

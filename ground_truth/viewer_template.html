@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wolofal ground truth — comparison viewer</title>
+<style>
+/*FONTS*/
+:root{--ink:#1d2433;--mut:#667085;--line:#e4e7ec;--bg:#f6f7f9;--ref:#e8f5ec;--gen:#eef3ff;--dra:#fff6e6;--bad:#d92d20;--add:#b54708}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px}
+h1{font-size:16px;margin:0 0 6px}.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar label{display:flex;gap:6px;align-items:center;color:var(--mut)}input,select{font:inherit;padding:4px 6px;border:1px solid #cfd4dc;border-radius:6px;background:#fff}
+input[type=search]{min-width:220px}.count{margin-left:auto;color:var(--mut)}
+details.sum{margin:8px 0 0}table.s{border-collapse:collapse;font-size:12px}table.s td,table.s th{border:1px solid var(--line);padding:3px 8px;text-align:right}table.s th:first-child,table.s td:first-child{text-align:left}
+main{max-width:1100px;margin:14px auto;padding:0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}
+.hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 12px;background:#fafbfc;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.badge{padding:1px 8px;border-radius:99px;font-weight:600;font-size:11px}.b-ok{background:#d1fadf;color:#05603a}.b-fix{background:#fee4e2;color:#b42318}
+.sc{margin-left:auto;display:flex;gap:10px}.sc b{color:var(--ink)}
+.row{display:grid;grid-template-columns:110px 1fr;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.lb{padding:8px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.tx{padding:6px 12px}.lat{direction:ltr}.ar{direction:rtl;text-align:right;font-family:'Harmattan','Scheherazade New','Noto Naskh Arabic',serif;font-size:var(--fs,30px);line-height:1.8}
+.r-ref{background:var(--ref)}.r-gen{background:var(--gen)}.r-dra{background:var(--dra)}
+.x{background:#fecdca;border-radius:4px;box-shadow:0 0 0 1px #fda29b}.y{background:#fedf89;border-radius:4px;box-shadow:0 0 0 1px #fec84b}
+.legend{font-size:12px;color:var(--mut)}.legend .x,.legend .y{padding:0 6px;font-family:inherit}
+button{font:inherit;padding:8px 16px;border:1px solid #cfd4dc;border-radius:8px;background:#fff;cursor:pointer}
+.more{text-align:center;margin:16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.lb{padding-bottom:0}}
+</style></head><body>
+<header>
+<h1>Wolofal ground truth — compare the texts <span class="legend">&nbsp; <span class="x">red</span> = word in the reference not matched by the generated text &nbsp; <span class="y">amber</span> = generated word not in the reference</span></h1>
+<div class="bar">
+<input id="q" type="search" placeholder="Search Wolof / Wolofal / unit id…">
+<label>Status <select id="st"><option value="">all</option><option value="confirmed_unchanged">confirmed unchanged</option><option value="corrected_by_annotator">corrected by annotator</option></select></label>
+<label>Annotator <select id="an"><option value="">all</option></select></label>
+<label><input type="checkbox" id="sh"> shared units only</label>
+<label>Sort <select id="so"><option value="id">unit id</option><option value="bwa">word BLEU ↑ (worst first)</option><option value="bwd">word BLEU ↓</option><option value="bca">char BLEU ↑</option><option value="bcd">char BLEU ↓</option></select></label>
+<label>Size <input id="fs" type="range" min="20" max="48" value="30"></label>
+<label><input type="checkbox" id="dr" checked> show draft when it differs</label>
+<label><input type="checkbox" id="nm"> match words ignoring diacritics</label>
+<span class="count" id="count"></span></div>
+<details class="sum"><summary>Corpus BLEU of the mapping output (generated vs annotator-corrected)</summary><table class="s" id="sum"></table></details>
+</header>
+<main id="list"></main><div class="more"><button id="more">Show more</button></div>
+<script>
+const D=/*DATA*/,S=/*SUMMARY*/;
+let NOMARKS=false;
+const norm=s=>(NOMARKS?s.normalize("NFD").replace(/\p{Mn}/gu,""):s).normalize("NFC").replace(/ك/g,"ک").replace(/[ىی]/g,"ي").replace(/[\u0640\u200c-\u200f]/g,"").trim();
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function diff(ref,gen){ // word-level LCS on normalised words -> two html strings
+  const a=ref.split(/\s+/).filter(Boolean),b=gen.split(/\s+/).filter(Boolean),na=a.map(norm),nb=b.map(norm);
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=na[i]===nb[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ra=new Array(n).fill(true),rb=new Array(m).fill(true);let i=0,j=0;
+  while(i<n&&j<m){if(na[i]===nb[j]){ra[i]=rb[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  const f=(w,bad,c)=>bad?`<span class="${c}">${esc(w)}</span>`:esc(w);
+  return [a.map((w,k)=>f(w,ra[k],"x")).join(" "),b.map((w,k)=>f(w,rb[k],"y")).join(" ")];
+}
+const $=id=>document.getElementById(id);let view=[],shown=0;const PAGE=40;
+[...new Set(D.map(r=>r.a))].sort().forEach(a=>$("an").add(new Option(a,a)));
+$("sum").innerHTML="<tr><th>Preprocessing</th><th>Subset</th><th>n</th><th>Word BLEU</th><th>Char BLEU</th></tr>"+
+ ["raw_text","normalized_variants","normalized_no_diacritics"].flatMap(p=>["all_annotations","confirmed_unchanged","corrected_by_annotator"].map(s=>{
+  const w=S.find(x=>x.text_preprocessing===p&&x.subset===s&&x.tokenization==="word"),c=S.find(x=>x.text_preprocessing===p&&x.subset===s&&x.tokenization==="character");
+  return `<tr><td>${p}</td><td>${s}</td><td>${w.n_sentences}</td><td>${w.corpus_bleu}</td><td>${c.corpus_bleu}</td></tr>`})).join("");
+function apply(){
+  const q=norm($("q").value).toLowerCase(),st=$("st").value,an=$("an").value,sh=$("sh").checked,so=$("so").value;
+  view=D.filter(r=>(!st||r.st===st)&&(!an||r.a===an)&&(!sh||r.sh)&&(!q||(r.u+" "+r.l+" "+r.r+" "+r.g+" "+r.d).toLowerCase().includes(q)||norm(r.r+" "+r.g).includes(q)));
+  const key={id:(x,y)=>x.u.localeCompare(y.u)||x.a.localeCompare(y.a),bwa:(x,y)=>x.bw-y.bw,bwd:(x,y)=>y.bw-x.bw,bca:(x,y)=>x.bc-y.bc,bcd:(x,y)=>y.bc-x.bc}[so];
+  view.sort(key);shown=0;$("list").innerHTML="";more();
+}
+function card(r){
+  const [dr,dg]=diff(r.r,r.g),showDraft=$("dr").checked&&norm(r.d)!==norm(r.r);
+  return `<div class="card"><div class="hd"><b>${r.u}</b><span>${r.a}</span>${r.sh?"<span>shared</span>":""}
+   <span class="badge ${r.st==="confirmed_unchanged"?"b-ok":"b-fix"}">${r.st==="confirmed_unchanged"?"confirmed":"corrected"}</span>
+   <span class="sc">word BLEU <b>${r.bw.toFixed(1)}</b> char BLEU <b>${r.bc.toFixed(1)}</b></span></div>
+   <div class="row"><div class="lb">Wolof</div><div class="tx lat">${esc(r.l)}</div></div>
+   <div class="row r-ref"><div class="lb">Reference<br>(annotator)</div><div class="tx ar" lang="wo-Arab">${dr}</div></div>
+   <div class="row r-gen"><div class="lb">Generated<br>(mapping)</div><div class="tx ar" lang="wo-Arab">${dg}</div></div>
+   ${showDraft?`<div class="row r-dra"><div class="lb">Draft<br>(before fix)</div><div class="tx ar" lang="wo-Arab">${esc(r.d)}</div></div>`:""}</div>`;
+}
+function more(){const e=Math.min(view.length,shown+PAGE);$("list").insertAdjacentHTML("beforeend",view.slice(shown,e).map(card).join(""));shown=e;
+  $("count").textContent=`${shown} of ${view.length} shown (${D.length} total)`;$("more").style.display=shown<view.length?"":"none"}
+$("nm").addEventListener("change",()=>{NOMARKS=$("nm").checked;apply()});
+["q","st","an","sh","so","dr"].forEach(i=>$(i).addEventListener(i==="q"?"input":"change",apply));
+$("fs").addEventListener("input",()=>document.documentElement.style.setProperty("--fs",$("fs").value+"px"));$("more").onclick=more;apply();
+</script></body></html>
