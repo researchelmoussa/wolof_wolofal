@@ -35,9 +35,10 @@ button{font:inherit;padding:8px 16px;border:1px solid #cfd4dc;border-radius:8px;
 <label>Sort <select id="so"><option value="id">unit id</option><option value="bwa">word BLEU ↑ (worst first)</option><option value="bwd">word BLEU ↓</option><option value="bca">char BLEU ↑</option><option value="bcd">char BLEU ↓</option></select></label>
 <label>Size <input id="fs" type="range" min="20" max="48" value="30"></label>
 <label><input type="checkbox" id="dr" checked> show draft when it differs</label>
+<label><input type="checkbox" id="hl" checked> hide Latin-script references</label>
 <label><input type="checkbox" id="nm"> match words ignoring diacritics</label>
 <span class="count" id="count"></span></div>
-<details class="sum"><summary>Corpus BLEU of the mapping output (generated vs annotator-corrected)</summary><table class="s" id="sum"></table></details>
+<details class="sum"><summary>Corpus BLEU of the mapping output (generated vs annotator-corrected), Latin-script references excluded</summary><table class="s" id="sum"></table></details>
 </header>
 <main id="list"></main><div class="more"><button id="more">Show more</button></div>
 <script>
@@ -61,14 +62,14 @@ $("sum").innerHTML="<tr><th>Preprocessing</th><th>Subset</th><th>n</th><th>Word 
   const w=S.find(x=>x.text_preprocessing===p&&x.subset===s&&x.tokenization==="word"),c=S.find(x=>x.text_preprocessing===p&&x.subset===s&&x.tokenization==="character");
   return `<tr><td>${p}</td><td>${s}</td><td>${w.n_sentences}</td><td>${w.corpus_bleu}</td><td>${c.corpus_bleu}</td></tr>`})).join("");
 function apply(){
-  const q=norm($("q").value).toLowerCase(),st=$("st").value,an=$("an").value,sh=$("sh").checked,so=$("so").value;
-  view=D.filter(r=>(!st||r.st===st)&&(!an||r.a===an)&&(!sh||r.sh)&&(!q||(r.u+" "+r.l+" "+r.r+" "+r.g+" "+r.d).toLowerCase().includes(q)||norm(r.r+" "+r.g).includes(q)));
+  const hl=$("hl").checked,q=norm($("q").value).toLowerCase(),st=$("st").value,an=$("an").value,sh=$("sh").checked,so=$("so").value;
+  view=D.filter(r=>(!hl||r.rs)&&(!st||r.st===st)&&(!an||r.a===an)&&(!sh||r.sh)&&(!q||(r.u+" "+r.l+" "+r.r+" "+r.g+" "+r.d).toLowerCase().includes(q)||norm(r.r+" "+r.g).includes(q)));
   const key={id:(x,y)=>x.u.localeCompare(y.u)||x.a.localeCompare(y.a),bwa:(x,y)=>x.bw-y.bw,bwd:(x,y)=>y.bw-x.bw,bca:(x,y)=>x.bc-y.bc,bcd:(x,y)=>y.bc-x.bc}[so];
   view.sort(key);shown=0;$("list").innerHTML="";more();
 }
 function card(r){
   const [dr,dg]=diff(r.r,r.g),showDraft=$("dr").checked&&norm(r.d)!==norm(r.r);
-  return `<div class="card"><div class="hd"><b>${r.u}</b><span>${r.a}</span>${r.sh?"<span>shared</span>":""}
+  return `<div class="card"><div class="hd"><b>${r.u}</b><span>${r.a}</span>${r.sh?"<span>shared</span>":""}${r.rs?"":"<span class=\"badge b-fix\">reference typed in Latin script</span>"}
    <span class="badge ${r.st==="confirmed_unchanged"?"b-ok":"b-fix"}">${r.st==="confirmed_unchanged"?"confirmed":"corrected"}</span>
    <span class="sc">word BLEU <b>${r.bw.toFixed(1)}</b> char BLEU <b>${r.bc.toFixed(1)}</b></span></div>
    <div class="row"><div class="lb">Wolof</div><div class="tx lat">${esc(r.l)}</div></div>
@@ -79,6 +80,6 @@ function card(r){
 function more(){const e=Math.min(view.length,shown+PAGE);$("list").insertAdjacentHTML("beforeend",view.slice(shown,e).map(card).join(""));shown=e;
   $("count").textContent=`${shown} of ${view.length} shown (${D.length} total)`;$("more").style.display=shown<view.length?"":"none"}
 $("nm").addEventListener("change",()=>{NOMARKS=$("nm").checked;apply()});
-["q","st","an","sh","so","dr"].forEach(i=>$(i).addEventListener(i==="q"?"input":"change",apply));
+["q","st","an","sh","so","dr","hl"].forEach(i=>$(i).addEventListener(i==="q"?"input":"change",apply));
 $("fs").addEventListener("input",()=>document.documentElement.style.setProperty("--fs",$("fs").value+"px"));$("more").onclick=more;apply();
 </script></body></html>

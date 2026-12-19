@@ -15,6 +15,12 @@ from convert_document import convert_line
 VARIANTS = str.maketrans({"ك": "ک", "ى": "ي", "ی": "ي", "\u0640": None, "\u200c": None, "\u200d": None, "\u200e": None, "\u200f": None})
 def normalize(s):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s).translate(VARIANTS)).strip()
+def latin_share(s):
+    """share of Latin letters among Latin + Arabic-script letters (a 'correction' typed in Latin script is not Wolofal)"""
+    lat = sum(1 for c in s if c.isalpha() and ord(c) < 0x250)
+    ara = sum(1 for c in s if "\u0600" <= c <= "\u08FF")
+    return lat / (lat + ara) if lat + ara else 0.0
+
 def strip_marks(s):
     return re.sub(r"\s+", " ", "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")).strip()
 
@@ -46,6 +52,7 @@ def main(units_f, answers_f, out):
             "annotator_marked_draft_correct": a["translation_ok"],
             "correction_status": "corrected_by_annotator" if ref != u["draft"] else "confirmed_unchanged",
             "wolofal_annotator_corrected": ref,
+            "reference_is_wolofal_script": latin_share(ref) <= 0.3,
             "wolofal_generated_by_mapping": gen,
             "bleu_word_generated_vs_corrected": sent(BLEU_WORD, n_gen, n_ref),
             "bleu_char_generated_vs_corrected": sent(BLEU_CHAR, n_gen, n_ref),
@@ -57,19 +64,22 @@ def main(units_f, answers_f, out):
 
     # corpus-level BLEU
     summary = []
-    subsets = {"all_annotations": rows,
-               "confirmed_unchanged": [r for r in rows if r["correction_status"] == "confirmed_unchanged"],
-               "corrected_by_annotator": [r for r in rows if r["correction_status"] == "corrected_by_annotator"]}
+    scopes = {"excluding_latin_script_references": [r for r in rows if r["reference_is_wolofal_script"]],
+              "including_all_rows": rows}
     prep = {"raw_text": lambda s: s, "normalized_variants": normalize,
             "normalized_no_diacritics": lambda s: strip_marks(normalize(s))}
-    for sub, rs in subsets.items():
+    for scope, srows in scopes.items():
+      subsets = {"all_annotations": srows,
+                 "confirmed_unchanged": [r for r in srows if r["correction_status"] == "confirmed_unchanged"],
+                 "corrected_by_annotator": [r for r in srows if r["correction_status"] == "corrected_by_annotator"]}
+      for sub, rs in subsets.items():
         for pname, fn in prep.items():
             for sysname, col in (("generated_by_mapping", "wolofal_generated_by_mapping"), ("draft", "wolofal_draft")):
                 refs = [fn(r["wolofal_annotator_corrected"]) for r in rs]
                 hyps = [fn(r[col]) for r in rs]
                 for tok in ("13a", "char"):
                     s = BLEU(tokenize=tok).corpus_score(hyps, [refs])
-                    summary.append({"subset": sub, "text_preprocessing": pname, "system": sysname,
+                    summary.append({"scope": scope, "subset": sub, "text_preprocessing": pname, "system": sysname,
                                     "tokenization": "word" if tok == "13a" else "character",
                                     "n_sentences": len(rs), "corpus_bleu": round(s.score, 2),
                                     "precisions_1_to_4": "/".join(f"{p:.1f}" for p in s.precisions),
@@ -78,7 +88,7 @@ def main(units_f, answers_f, out):
         w = csv.DictWriter(f, fieldnames=list(summary[0])); w.writeheader(); w.writerows(summary)
     print(len(rows), "rows written")
     for s in summary:
-        if s["subset"] == "all_annotations" and s["text_preprocessing"] == "normalized_variants":
+        if s["scope"].startswith("excluding") and s["subset"] == "all_annotations" and s["text_preprocessing"] == "normalized_variants":
             print(s)
 
 if __name__ == "__main__":

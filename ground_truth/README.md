@@ -19,6 +19,7 @@ correct a draft Wolofal translation).
 | `wolofal_draft` | The Wolofal draft shown to the annotator. |
 | `annotator_marked_draft_correct` | The annotator's `translation_ok` answer. |
 | `correction_status` | `confirmed_unchanged` or `corrected_by_annotator`. |
+| `reference_is_wolofal_script` | False when the reference is mostly Latin letters (typed Wolof instead of Wolofal); such rows are excluded from the primary BLEU. |
 | `wolofal_annotator_corrected` | **Reference.** The annotator's corrected Wolofal; when the draft was confirmed correct, a copy of `wolofal_draft`. |
 | `wolofal_generated_by_mapping` | Wolofal generated from `wolof_latin` by `convert_document.py` (this repo's mapping). |
 | `bleu_word_generated_vs_corrected` / `bleu_char_generated_vs_corrected` | Sentence BLEU (0–100, add-k smoothed) of the generated text against the reference, word-level (13a) and character-level. |
@@ -28,17 +29,23 @@ BLEU is computed with sacrebleu 2.6 on text where only encoding variants of the 
 format characters are normalised; diacritics are kept.
 
 ## Corpus BLEU of the mapping output (`wolofal_generated_by_mapping` vs `wolofal_annotator_corrected`)
+Primary result: the 80 references typed in Latin script (`reference_is_wolofal_script` = False) are **excluded**.
+
 | Subset (n) | Text preprocessing | Word BLEU | Char BLEU |
 |---|---|---|---|
-| all_annotations (1083) | raw_text | **9.16** | 47.37 |
-| all_annotations (1083) | normalized_variants | **10.64** | 50.58 |
-| all_annotations (1083) | normalized_no_diacritics | **37.85** | 55.22 |
+| all_annotations (1003) | raw_text | **9.74** | 49.13 |
+| all_annotations (1003) | normalized_variants | **11.31** | 52.43 |
+| all_annotations (1003) | normalized_no_diacritics | **39.85** | 62.27 |
 | confirmed_unchanged (816) | raw_text | **10.95** | 54.42 |
 | confirmed_unchanged (816) | normalized_variants | **12.47** | 57.55 |
 | confirmed_unchanged (816) | normalized_no_diacritics | **46.14** | 71.18 |
-| corrected_by_annotator (267) | raw_text | **4.16** | 25.15 |
-| corrected_by_annotator (267) | normalized_variants | **5.51** | 28.4 |
-| corrected_by_annotator (267) | normalized_no_diacritics | **14.73** | 20.99 |
+| corrected_by_annotator (187) | raw_text | **4.39** | 25.06 |
+| corrected_by_annotator (187) | normalized_variants | **6.19** | 29.28 |
+| corrected_by_annotator (187) | normalized_no_diacritics | **11.46** | 25.26 |
+
+For comparison, including those 80 rows (the earlier run): all annotations 10.64 word / 50.58 char BLEU
+(normalized_variants). Excluding them changes the overall score only slightly, so they are not the main cause of the low
+score. All numbers, incl. the draft baseline and both scopes, are in `bleu_summary.csv` (column `scope`).
 
 Why it is low: the annotators' text follows another convention than the DPLN standard used by the mapping. In the
 references c is written چ (418×) and p پ (214×) where the mapping writes ݖ and ݒ; vowels are often written with letters
@@ -48,8 +55,8 @@ and gives no credit for a different but valid spelling.
 
 ## Data-quality warnings
 - **80 of the 267 corrections are in Latin script, not Wolofal** (ANN_07_BIS 49, ANN_02_BIS 30, ANN_01 1): the annotator
-  typed Wolof (Latin) in the correction field. Their BLEU is near 0 by construction; exclude or re-annotate them before
-  drawing conclusions about the `corrected_by_annotator` subset.
+  typed Wolof (Latin) in the correction field. They are flagged (`reference_is_wolofal_script`) and excluded from the primary BLEU; re-annotate
+  them to get a complete reference.
 - Reference spelling is not uniform (see above), and units shared by several annotators have several references.
 
 ## Viewer
