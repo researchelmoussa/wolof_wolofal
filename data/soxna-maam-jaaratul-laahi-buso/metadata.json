@@ -1,0 +1,20 @@
+{
+ "slug": "soxna-maam-jaaratul-laahi-buso",
+ "title": "Biography of Lady Maam Jaara Buso (Soxna Maam Jaaratul Laahi Buso)",
+ "page": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/soxna-maam-jaaratul-laahi-buso/",
+ "ground_truth": "/nehajami/files/2022/07/Soxna-Maam-Jaaratul-Laahi-Buso_150ppi.pdf",
+ "transcription": "/nehajami/files/2021/07/Soxna-Maam-Jaaratul-Laahi-Buso_Transcription.pdf",
+ "translations": {
+  "English": "/nehajami/files/2021/07/Soxna-Maam-Jaaratul-Laahi-Buso_English-translation.pdf",
+  "French": "/nehajami/files/2021/07/Soxna-Maam-Jaaratul-Laahi-Buso_French-translation.pdf"
+ },
+ "other_images": [
+  "/nehajami/files/2022/07/Soxna-Maam-Jaaratul-Laahi-Buso_300ppi.pdf"
+ ],
+ "files": {
+  "ground_truth": "ground_truth_150ppi.pdf",
+  "transcription": "transcription.pdf"
+ },
+ "source": "https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/",
+ "citation": "Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor, Martin Aucoin, and other contributors. NEH Ajami project, Boston University."
+}
